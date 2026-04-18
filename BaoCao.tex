@@ -1,0 +1,189 @@
+\documentclass[12pt,a4paper]{report}
+
+% Cấu hình Tiếng Việt và Font chữ
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% Cấu hình căn lề chuẩn (Trái 3cm, Phải 2cm, Trên/Dưới 2cm)
+\usepackage{geometry}
+\geometry{
+	left=30mm,
+	right=20mm,
+	top=20mm,
+	bottom=20mm
+}
+
+% Thư viện chèn ảnh, tạo bảng, và danh sách
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+% Thư viện chèn link và định dạng link
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	filecolor=magenta,      
+	urlcolor=blue,
+	pdftitle={Báo cáo Giữa kỳ - Định hướng nghề nghiệp},
+}
+
+% Tiêu đề Báo cáo
+\title{\Huge \textbf{BÁO CÁO GIỮA KỲ}\\ \vspace{0.5cm} \Large TỔNG HỢP NỘI DUNG HỌC TẬP - ĐỊNH HƯỚNG NGHỀ NGHIỆP - KỸ NĂNG SỐ}
+\author{
+	\textbf{Họ và tên:} Nguyễn Văn A \\ 
+	\textbf{MSSV:} 12345678 \\ 
+	\textbf{Chuyên ngành:} Công nghệ Thông tin
+}
+\date{\today}
+
+\begin{document}
+	
+	% Tạo trang bìa
+	\maketitle
+	
+	% Tạo mục lục tự động
+	\tableofcontents
+	\pagebreak
+	
+	% ==========================================
+	% CHƯƠNG 1
+	% ==========================================
+	\chapter{Giới thiệu cá nhân \& mục tiêu nghề nghiệp}
+	% Trình bày: Thông tin sinh viên, lý do chọn ngành CNTT [cite: 11, 12, 13]
+	\section{Giới thiệu bản thân}
+	Tôi tên là..., hiện đang là sinh viên chuyên ngành... 
+	Lý do tôi chọn ngành CNTT là vì...
+	
+	% Trình bày: Định hướng (Web/Backend/Cloud/...) và Mục tiêu ngắn hạn (6-12 tháng) [cite: 14, 15, 16]
+	\section{Mục tiêu và định hướng nghề nghiệp}
+	Định hướng nghề nghiệp dự kiến của tôi là... \\
+	Mục tiêu ngắn hạn trong 6-12 tháng tới:...
+	
+	% ==========================================
+	% CHƯƠNG 2
+	% ==========================================
+	\chapter{Digital Skills \& Kỹ năng nền tảng}
+	% Liệt kê và mô tả trải nghiệm thực tế với Git, Linux, LaTeX, Trello... [cite: 19, 20, 21, 22, 23, 24, 25, 26]
+	\section{Các kỹ năng số đã và đang học}
+	\begin{itemize}
+		\item \textbf{Git/GitHub:} (Mô tả bạn đã dùng kỹ năng này trong thực tế như thế nào)
+		\item \textbf{Linux / CLI:} (Mô tả trải nghiệm)
+		\item \textbf{LaTeX:} (Mô tả trải nghiệm làm báo cáo này)
+		\item \textbf{Công cụ cộng tác (Google Workspace, Trello,...):} (Mô tả trải nghiệm)
+	\end{itemize}
+	
+	% ==========================================
+	% CHƯƠNG 3
+	% ==========================================
+	\chapter{Roadmap học tập \& nghề nghiệp cá nhân}
+	% Trình bày roadmap rõ ràng, kỹ năng, chứng chỉ, dự án, mục tiêu cuối... [cite: 28, 29, 30, 31, 32, 33, 34]
+	% Gợi ý sử dụng bảng hoặc hình ảnh roadmap chèn vào đây [cite: 35, 36, 37, 38]
+	
+	\section{Lộ trình 6 tháng đến 1 năm}
+	Dưới đây là bảng lộ trình chi tiết:
+	
+	\begin{table}[h]
+		\centering
+		\begin{tabularx}{\textwidth}{|c|X|X|X|}
+			\hline
+			\textbf{Thời gian} & \textbf{Kỹ năng cần đạt} & \textbf{Chứng chỉ dự kiến} & \textbf{Dự án cá nhân} \\ \hline
+			Tháng 1-3 & Học AWS cơ bản... & AWS Cloud Practitioner & Triển khai web tĩnh \\ \hline
+			Tháng 4-6 & Node.js, Express... & Khóa học Udemy Backend & API Quản lý cửa hàng \\ \hline
+		\end{tabularx}
+		\caption{Roadmap cá nhân}
+	\end{table}
+	
+	% ==========================================
+	% CHƯƠNG 4
+	% ==========================================
+	\chapter{Chứng chỉ \& Khóa học trực tuyến}
+	% Trình bày tối thiểu 05 chứng chỉ và 02 khóa học [cite: 41, 46]
+	
+	\section{Các chứng chỉ đã đạt được}
+	% Gợi ý: Google Career, Mendix, Công dân số... [cite: 42, 43, 44, 45]
+	\begin{itemize}
+		\item Chứng chỉ 1: [Tên chứng chỉ] - [Nền tảng]
+		\item Chứng chỉ 2: ...
+	\end{itemize}
+	
+	\section{Khóa học trực tuyến (Tối thiểu 2 khóa)}
+	% Tên khóa học, Nền tảng, Nội dung chính, Thời gian [cite: 47, 48, 49, 50]
+	\textbf{Khóa 1: Tên khóa học}
+	\begin{itemize}
+		\item Nền tảng: Coursera
+		\item Nội dung học được: ...
+		\item Thời gian hoàn thành: ...
+	\end{itemize}
+	
+	% ==========================================
+	% CHƯƠNG 5
+	% ==========================================
+	\chapter{Tìm hiểu chuyên sâu 01 công nghệ}
+	% Chọn 1 công nghệ (Cloud, DevOps, Fullstack, Data, AI...) [cite: 53, 54, 55, 56, 57, 58, 59, 60]
+	
+	\section{Tổng quan công nghệ}
+	[Giới thiệu về công nghệ đã chọn] [cite: 62]
+	
+	\section{Kiến trúc và mô hình hoạt động}
+	[Mô tả kiến trúc] [cite: 63]
+	
+	\section{Ứng dụng thực tế và Demo}
+	[Sử dụng và thực hành làm sản phẩm nhỏ, chèn hình ảnh demo và link Github có Readme] [cite: 64]
+	
+	\section{Ưu - Nhược điểm \& Lý do chọn}
+	% Ưu nhược điểm và lý do phù hợp định hướng cá nhân [cite: 65, 66]
+	
+	% ==========================================
+	% CHƯƠNG 6
+	% ==========================================
+	\chapter{CV học thuật \& Portfolio cá nhân}
+	
+	\section{CV LaTeX}
+	% Đúng chuẩn sinh viên CNTT, kèm link PDF [cite: 70, 71, 72]
+	Link xem CV chi tiết: \url{https://link-toi-cv-cua-ban.com}
+	
+	\section{Portfolio GitHub Pages}
+	% Link web, quá trình thực hiện, có README [cite: 74, 75, 76]
+	Link trang Portfolio cá nhân: \url{https://username.github.io} \\
+	Nội dung portfolio bao gồm: Giới thiệu, Dự án, Chứng chỉ, Liên hệ [cite: 77, 78, 79, 80, 81]
+	
+	% ==========================================
+	% CHƯƠNG 7
+	% ==========================================
+	\chapter{Hồ sơ LinkedIn cá nhân}
+	% Link LinkedIn và các mục đã hoàn thiện [cite: 85, 86, 87, 88, 89, 90]
+	Link hồ sơ LinkedIn: \url{https://linkedin.com/in/username} \\
+	Tôi đã hoàn thiện các mục: About, Skills, Certifications, Projects. (Hình ảnh minh chứng xem tại Phụ lục) [cite: 91].
+	
+	% ==========================================
+	% CHƯƠNG 8
+	% ==========================================
+	\chapter{Tự đánh giá \& Định hướng tiếp theo}
+	% Mạnh/yếu, Kỹ năng cần cải thiện, Định hướng đề tài cuối kỳ [cite: 95, 96, 97]
+	\section{Tự đánh giá năng lực}
+	Điểm mạnh: ... \\
+	Điểm yếu/Kỹ năng cần cải thiện: ... 
+	
+	\section{Định hướng đề tài cuối kỳ}
+	...
+	
+	% ==========================================
+	% PHỤ LỤC
+	% ==========================================
+	\appendix
+	\chapter{Minh chứng chứng chỉ và Tài khoản}
+	
+	% Chèn ảnh chứng chỉ, Screenshot Github, LinkedIn [cite: 99, 100, 101, 102]
+	\section{Hình ảnh Chứng chỉ}
+	%\begin{figure}[h]
+	%    \centering
+	%    \includegraphics[width=0.8\textwidth]{images/chung-chi-1.png}
+	%    \caption{Chứng chỉ khóa học ABC}
+	%\end{figure}
+	
+	\section{Screenshot GitHub và LinkedIn}
+	% Tương tự, dùng lệnh \includegraphics để chèn ảnh minh chứng
+	
+\end{document}
