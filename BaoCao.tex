@@ -1,189 +1,323 @@
 \documentclass[12pt,a4paper]{report}
 
-% Cấu hình Tiếng Việt và Font chữ
+% ==========================================================
+% 1. CẤU HÌNH HỆ THỐNG & TIẾNG VIỆT
+% ==========================================================
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
 \usepackage[vietnamese]{babel}
-
-% Cấu hình căn lề chuẩn (Trái 3cm, Phải 2cm, Trên/Dưới 2cm)
 \usepackage{geometry}
-\geometry{
-	left=30mm,
-	right=20mm,
-	top=20mm,
-	bottom=20mm
-}
-
-% Thư viện chèn ảnh, tạo bảng, và danh sách
+\geometry{left=30mm, right=20mm, top=20mm, bottom=20mm}
 \usepackage{graphicx}
+\usepackage{indentfirst} % Thụt đầu dòng đoạn văn đầu tiên
+\usepackage{setspace}
+\onehalfspacing % Khoảng cách dòng 1.5
+\usepackage{array}
 \usepackage{tabularx}
-\usepackage{enumitem}
-
-% Thư viện chèn link và định dạng link
 \usepackage{hyperref}
+\usepackage[table,xcdraw]{xcolor}
 \hypersetup{
-	colorlinks=true,
-	linkcolor=blue,
-	filecolor=magenta,      
+	colorlinks=true, 
+	linkcolor=black, 
 	urlcolor=blue,
-	pdftitle={Báo cáo Giữa kỳ - Định hướng nghề nghiệp},
+	pdftitle={Báo cáo Thực hành nghề nghiệp}
 }
 
-% Tiêu đề Báo cáo
-\title{\Huge \textbf{BÁO CÁO GIỮA KỲ}\\ \vspace{0.5cm} \Large TỔNG HỢP NỘI DUNG HỌC TẬP - ĐỊNH HƯỚNG NGHỀ NGHIỆP - KỸ NĂNG SỐ}
-\author{
-	\textbf{Họ và tên:} Nguyễn Văn A \\ 
-	\textbf{MSSV:} 12345678 \\ 
-	\textbf{Chuyên ngành:} Công nghệ Thông tin
-}
-\date{\today}
-
+% ==========================================================
+% 2. TRANG BÌA (Theo chuẩn HCMUE)
+% ==========================================================
 \begin{document}
 	
-	% Tạo trang bìa
-	\maketitle
+	\begin{titlepage}
+		\begin{center}
+			\textbf{\large TRƯỜNG ĐẠI HỌC SƯ PHẠM TP. HỒ CHÍ MINH} \\
+			\textbf{\large KHOA CÔNG NGHỆ THÔNG TIN} \\
+			\vspace{1cm}
+			
+			% Ghi chú: Bạn cần file ảnh logo_hcmue.png trong cùng thư mục
+			% Nếu chưa có ảnh, hãy tạm để dấu % ở dòng dưới
+			\includegraphics[width=0.3\textwidth]{LOGO-HCMUE.png} 
+			\vspace{1.5cm}
+			
+			\textbf{\Large TIỂU LUẬN MÔN HỌC} \\
+			\vspace{0.5cm}
+			\textbf{\huge BÁO CÁO THỰC HÀNH NGHỀ NGHIỆP} \\
+			\vspace{0.5cm}
+			\textbf{\Large Đề tài: TỔNG HỢP NỘI DUNG HỌC TẬP - ĐỊNH HƯỚNG NGHỀ NGHIỆP - KỸ NĂNG SỐ} \\
+			
+			\vspace{2.5cm}
+			\begin{flushleft}
+				\hspace{2cm} \textbf{Giảng viên hướng dẫn:} \\
+				%\hspace{2.5cm} 1. TS. Trần Sơn Hải \\
+				\hspace{2.5cm} 1. CN. Lê Thanh Thoại \\
+				\vspace{1cm}
+				\hspace{2cm} \textbf{Sinh viên thực hiện:} \\
+				\hspace{2.5cm} Họ tên: \textbf{Nguyễn Tuấn Anh} \\ % Thay tên bạn vào đây
+				\hspace{2.5cm} MSSV: \textbf{49.01.104.003} \\   % Thay MSSV vào đây
+				\hspace{2.5cm} Lớp: \textbf{49.01.CNTT.D}
+			\end{flushleft}
+			
+			\vfill
+			\textbf{Thành phố Hồ Chí Minh - Năm 2026}
+		\end{center}
+	\end{titlepage}
 	
-	% Tạo mục lục tự động
+	% ==========================================================
+	% 3. PHẦN TRƯỚC NỘI DUNG (Đánh số trang La Mã)
+	% ==========================================================
+	\pagenumbering{roman}
+	
+	% --- Lời cam đoan ---
+	\section*{Lời cam đoan}
+	\addcontentsline{toc}{chapter}{Lời cam đoan}
+	Tôi xin cam đoan rằng toàn bộ nội dung trong báo cáo này là kết quả của quá trình học tập và nghiên cứu nghiêm túc của bản thân dưới sự hướng dẫn của các giảng viên bộ môn. 
+	
+	Các số liệu, kết quả và trích dẫn trong báo cáo đều được ghi rõ nguồn gốc. Tôi hoàn toàn chịu trách nhiệm trước pháp luật nếu có bất kỳ sai phạm nào liên quan đến tính trung thực của nội dung trong báo cáo này.
+	\begin{flushright}
+		\textit{Thành phố Hồ Chí Minh, ngày \today} \\
+		\textit{Ký tên} \\
+		\vspace{1cm}
+		\textbf{Nguyễn Tuấn Anh}
+	\end{flushright}
+	\newpage
+	
+	% --- Lời cảm ơn ---
+	\section*{Lời cảm ơn}
+	\addcontentsline{toc}{chapter}{Lời cảm ơn}
+	Trước hết, tôi xin bày tỏ lòng biết ơn chân thành đến quý Thầy Cô khoa Công nghệ Thông tin - Trường Đại học Sư phạm TP. Hồ Chí Minh đã tận tình truyền đạt kiến thức và tạo điều kiện thuận lợi cho tôi trong suốt quá trình học tập.
+	
+	Đặc biệt, tôi xin gửi lời cảm ơn sâu sắc đến Thầy Lê Thanh Thoại đã hướng dẫn và định hướng cho tôi hoàn thành báo cáo giữa kỳ này. Những kiến thức về kỹ năng số, cách sử dụng LaTeX và quản lý mã nguồn trên GitHub đã giúp tôi rất nhiều trong việc hình thành tư duy làm việc chuyên nghiệp.
+	\newpage
+	
+	% --- Tóm tắt báo cáo ---
+	\section*{Tóm tắt báo cáo}
+	\addcontentsline{toc}{chapter}{Tóm tắt}
+	Báo cáo này trình bày tổng quan về quá trình tự học và định hướng nghề nghiệp cá nhân trong giai đoạn giữa kỳ của học phần Thực hành nghề nghiệp. Nội dung báo cáo tập trung vào việc làm chủ các kỹ năng số nền tảng (Linux, Git, LaTeX), thiết lập lộ trình phát triển bản thân hướng tới vị trí Kỹ sư Hệ thống/Backend, và xây dựng bộ hồ sơ năng lực số (LinkedIn, Portfolio, CV). Kết quả đạt được là một nền tảng kỹ thuật vững chắc để chuẩn bị cho các dự án đồ án và thực tập thực tế trong tương lai.
+	\newpage
+	
+	% --- Mục lục & Danh mục ---
 	\tableofcontents
-	\pagebreak
+	\newpage
+	\listoffigures
+	\listoftables
+	\newpage
 	
-	% ==========================================
+	\pagenumbering{arabic}
+	
+	% ----------------------------------------------------------
 	% CHƯƠNG 1
-	% ==========================================
-	\chapter{Giới thiệu cá nhân \& mục tiêu nghề nghiệp}
-	% Trình bày: Thông tin sinh viên, lý do chọn ngành CNTT [cite: 11, 12, 13]
-	\section{Giới thiệu bản thân}
-	Tôi tên là..., hiện đang là sinh viên chuyên ngành... 
-	Lý do tôi chọn ngành CNTT là vì...
+	% ----------------------------------------------------------
+	\chapter{Giới thiệu cá nhân \& Mục tiêu nghề nghiệp}
 	
-	% Trình bày: Định hướng (Web/Backend/Cloud/...) và Mục tiêu ngắn hạn (6-12 tháng) [cite: 14, 15, 16]
-	\section{Mục tiêu và định hướng nghề nghiệp}
-	Định hướng nghề nghiệp dự kiến của tôi là... \\
-	Mục tiêu ngắn hạn trong 6-12 tháng tới:...
-	
-	% ==========================================
-	% CHƯƠNG 2
-	% ==========================================
-	\chapter{Digital Skills \& Kỹ năng nền tảng}
-	% Liệt kê và mô tả trải nghiệm thực tế với Git, Linux, LaTeX, Trello... [cite: 19, 20, 21, 22, 23, 24, 25, 26]
-	\section{Các kỹ năng số đã và đang học}
+	\section{Thông tin sinh viên}
 	\begin{itemize}
-		\item \textbf{Git/GitHub:} (Mô tả bạn đã dùng kỹ năng này trong thực tế như thế nào)
-		\item \textbf{Linux / CLI:} (Mô tả trải nghiệm)
-		\item \textbf{LaTeX:} (Mô tả trải nghiệm làm báo cáo này)
-		\item \textbf{Công cụ cộng tác (Google Workspace, Trello,...):} (Mô tả trải nghiệm)
+		\item \textbf{Họ và tên:} Nguyễn Tuấn Anh
+		\item \textbf{Mã số sinh viên:} 49.01.104.003
+		\item \textbf{Chuyên ngành:} Công nghệ Thông tin
+		\item \textbf{Khóa học:} 2023 - 2027
 	\end{itemize}
 	
-	% ==========================================
-	% CHƯƠNG 3
-	% ==========================================
-	\chapter{Roadmap học tập \& nghề nghiệp cá nhân}
-	% Trình bày roadmap rõ ràng, kỹ năng, chứng chỉ, dự án, mục tiêu cuối... [cite: 28, 29, 30, 31, 32, 33, 34]
-	% Gợi ý sử dụng bảng hoặc hình ảnh roadmap chèn vào đây [cite: 35, 36, 37, 38]
+	\section{Lý do chọn ngành Công nghệ Thông tin}
+	Tôi quyết định theo đuổi ngành Công nghệ Thông tin vì sự kết hợp hoàn hảo giữa tính logic khắt khe và khả năng sáng tạo không giới hạn. Trong kỷ nguyên số, tôi nhận thấy các nền tảng Web chính là cầu nối quan trọng nhất đưa công nghệ đến gần hơn với đời sống con người.
 	
-	\section{Lộ trình 6 tháng đến 1 năm}
-	Dưới đây là bảng lộ trình chi tiết:
+	Tôi không chỉ bị thu hút bởi sự linh hoạt của giao diện người dùng mà còn đặc biệt hứng thú với cấu trúc phức tạp bên dưới mỗi trang web: từ cách tối ưu hóa các dòng code PHP/MySQL để xử lý hàng ngàn yêu cầu đồng thời, đến việc thiết kế các hệ thống có khả năng mở rộng cao. Ngành CNTT đối với tôi không chỉ là công cụ để giải quyết vấn đề, mà còn là môi trường để tôi rèn luyện tư duy phân tích và khả năng tự học – những yếu tố cốt lõi để trở thành một nhà phát triển Web chuyên nghiệp trong tương lai.
+	
+	\section{Định hướng nghề nghiệp dự kiến}
+	Qua quá trình tìm hiểu và thực hành với các ngôn ngữ như C++, PHP kết hợp cùng hệ quản trị cơ sở dữ liệu MySQL, tôi xác định mục tiêu trở thành một \textbf{Fullstack Web Developer}, với định hướng chuyên sâu vào mảng \textbf{Backend}.
+	
+	Tôi mong muốn xây dựng những ứng dụng web không chỉ có trải nghiệm mượt mà mà còn sở hữu hệ thống xử lý dữ liệu mạnh mẽ, bảo mật và hiệu quả. Việc nắm vững các công cụ quản lý phiên bản như Git và làm việc trên môi trường Linux là nền tảng kỹ thuật mà tôi đang tập trung hoàn thiện để sẵn sàng cho các dự án phát triển web chuyên nghiệp.
+	
+	\section{Mục tiêu ngắn hạn (6 - 12 tháng)}
+	Để hiện thực hóa định hướng phát triển Web, tôi đặt ra các mục tiêu cụ thể sau:
+	\begin{itemize}
+		\item \textbf{Nâng cao kỹ năng chuyên môn:} Làm chủ một Web Framework hiện đại (như Laravel cho PHP hoặc Express cho Node.js) và tìm hiểu sâu về kiến trúc RESTful API.
+		\item \textbf{Xây dựng sản phẩm cá nhân:} Hoàn thiện ít nhất 01 dự án Web thực tế (ví dụ: hệ thống quản lý hoặc trang thương mại điện tử nhỏ) và triển khai lên GitHub cá nhân để chứng minh năng lực thực hành.
+		\item \textbf{Chứng chỉ nghề nghiệp:} Hoàn thành các khóa học chuyên sâu về phát triển web trên Coursera hoặc LinkedIn Learning, đồng thời đạt được chứng chỉ liên quan đến Cloud (như Google Cloud hoặc AWS) để hỗ trợ việc triển khai ứng dụng lên môi trường thực tế.
+	\end{itemize}
+	
+	% ----------------------------------------------------------
+	% CHƯƠNG 2
+	% ----------------------------------------------------------
+	\chapter{Digital Skills \& Kỹ năng nền tảng}
+	
+	Trong lộ trình phát triển trở thành một kỹ sư Công nghệ thông tin, việc làm chủ các công cụ hỗ trợ và kỹ năng số là nền tảng quan trọng giúp tối ưu hóa hiệu suất làm việc. Chương này trình bày các kỹ năng tôi đã tích lũy và ứng dụng thực tế trong quá trình học tập.
+	
+	\section{Quản lý mã nguồn với Git và GitHub}
+	Qua việc thực hiện nhiều dự án tiểu luận và đồ án môn học, tôi đã hình thành thói quen làm việc chuyên nghiệp với hệ thống quản lý phiên bản Git. 
+	\begin{itemize}
+		\item \textbf{Trải nghiệm thực tế:} Tôi đã thuần thục các thao tác cơ bản nhưng cốt lõi như \textit{commit} để ghi lại các mốc thay đổi, \textit{push} để đẩy dữ liệu lên kho lưu trữ trực tuyến và \textit{pull} để đồng bộ hóa mã nguồn về máy cá nhân. Việc này giúp tôi loại bỏ hoàn toàn rủi ro mất mát dữ liệu hoặc nhầm lẫn giữa các phiên bản bài làm.
+		\item \textbf{Xây dựng thương hiệu cá nhân:} Đặc biệt, tôi đã triển khai thành công \textbf{GitHub Pages}. Thay vì chỉ lưu trữ mã nguồn ẩn, tôi sử dụng công cụ này để xây dựng một trang Portfolio/CV online. Đây không chỉ là nơi lưu trữ các dự án đã qua mà còn là một bộ hồ sơ năng lực trực quan, giúp nhà tuyển dụng và giảng viên có cái nhìn chuyên nghiệp về lộ trình phát triển của bản thân.
+	\end{itemize}
+	
+	\section{Soạn thảo văn bản học thuật với LaTeX}
+	Thay vì sử dụng các công cụ truyền thống như Microsoft Word, tôi đã chuyển sang sử dụng LaTeX cho các báo cáo quan trọng. 
+	\begin{itemize}
+		\item \textbf{Trải nghiệm thực tế:} Tôi đã tự thiết lập môi trường làm việc cục bộ (local) với MiKTeX và TeXstudio. Việc soạn thảo bằng mã lệnh giúp tôi kiểm soát tuyệt đối định dạng của văn bản, từ các công thức toán học phức tạp đến việc quản lý mục lục tự động.
+		\item \textbf{Sự tiện lợi:} Điểm vượt trội lớn nhất là khả năng kết hợp giữa LaTeX và GitHub. Mọi thay đổi trong báo cáo đều được quản lý như một dự án phần mềm, cho phép tôi kiểm tra lại lịch sử chỉnh sửa một cách nhanh chóng và tiện lợi hơn rất nhiều so với cách lưu trữ tệp tin thông thường.
+	\end{itemize}
+	
+	\section{Công cụ cộng tác và Quản lý công việc}
+	Để duy trì tiến độ học tập và làm việc nhóm hiệu quả, tôi tận dụng hệ sinh thái Google Workspace làm trung tâm phối hợp:
+	\begin{itemize}
+		\item \textbf{Google Docs:} Được sử dụng trong giai đoạn khởi tạo, giúp các thành viên trong nhóm cùng nhau lên ý tưởng (brainstorming) và phác thảo nội dung sơ bộ một cách trực tiếp theo thời gian thực.
+		\item \textbf{Google Sheets:} Đóng vai trò là công cụ quản trị dự án thu nhỏ. Tôi sử dụng trang tính để phân chia nhiệm vụ cụ thể cho từng thành viên, thiết lập thời hạn (deadline) và theo dõi tiến độ hoàn thành thông qua các biểu đồ trực quan.
+		\item \textbf{Google Calendar:} Đây là công cụ điều phối thời gian chủ chốt. Tôi sử dụng lịch để lên lịch trình học tập, nhắc hẹn các buổi họp nhóm và đặc biệt là đánh dấu các mốc báo cáo hàng tuần để đảm bảo không bỏ lỡ các đầu mục công việc quan trọng.
+	\end{itemize}
+	
+	% ----------------------------------------------------------
+	% CHƯƠNG 3
+	% ----------------------------------------------------------
+	\chapter{Roadmap học tập \& nghề nghiệp cá nhân}
+	
+	Việc xây dựng một lộ trình học tập rõ ràng là yếu tố then chốt để chuyển đổi từ kiến thức nền tảng sang năng lực thực chiến trong ngành phát triển Web. Dựa trên tham khảo từ tiêu chuẩn cộng đồng (roadmap.sh), tôi thiết lập lộ trình 12 tháng tập trung vào chuyên môn Fullstack Web với trọng tâm là Backend[cite: 28, 57].
+	
+	\section{Tầm nhìn và mục tiêu dài hạn}
+	Mục tiêu cuối cùng của lộ trình này là trở thành một Kỹ sư phần mềm có khả năng xây dựng toàn diện các hệ thống Web từ giao diện người dùng (Frontend) đến logic xử lý và quản trị hạ tầng (Backend/DevOps)[cite: 34]. Tôi hướng tới việc làm chủ hệ sinh thái PHP hiện đại và các công nghệ triển khai hệ thống tiên tiến.
+	
+	\section{Lộ trình chi tiết 12 tháng}
+	Lộ trình được chia thành ba giai đoạn chiến lược nhằm đảm bảo sự cân bằng giữa học lý thuyết và thực hành dự án[cite: 29].
 	
 	\begin{table}[h]
 		\centering
-		\begin{tabularx}{\textwidth}{|c|X|X|X|}
+		\renewcommand{\arraystretch}{1.5}
+		\begin{tabularx}{\textwidth}{|l|X|X|X|}
 			\hline
-			\textbf{Thời gian} & \textbf{Kỹ năng cần đạt} & \textbf{Chứng chỉ dự kiến} & \textbf{Dự án cá nhân} \\ \hline
-			Tháng 1-3 & Học AWS cơ bản... & AWS Cloud Practitioner & Triển khai web tĩnh \\ \hline
-			Tháng 4-6 & Node.js, Express... & Khóa học Udemy Backend & API Quản lý cửa hàng \\ \hline
+			\rowcolor[HTML]{EFEFEF} 
+			\textbf{Giai đoạn} & \textbf{Kỹ năng cần đạt} & \textbf{Dự án cá nhân} & \textbf{Chứng chỉ dự kiến} \\ \hline
+			\textbf{Tháng 1 - 4} & Nâng cao PHP, làm chủ Laravel Framework, RESTful API. & Xây dựng Website tin tức hoặc Blog cá nhân hoàn chỉnh. & PHP Developer (LinkedIn Learning/Coursera). \\ \hline
+			\textbf{Tháng 5 - 8} & Học Frontend (React.js hoặc Vue.js), tối ưu hóa MySQL. & Phát triển hệ thống quản lý kho hàng (Inventory Management). & Meta Front-End Developer Professional Certificate. \\ \hline
+			\textbf{Tháng 9 - 12} & Triển khai Docker, CI/CD cơ bản, Cloud (AWS/GCP). & Triển khai sản phẩm thực tế lên môi trường Cloud. & AWS Certified Cloud Practitioner. \\ \hline
 		\end{tabularx}
-		\caption{Roadmap cá nhân}
+		\caption{Lộ trình phát triển kỹ năng trong 12 tháng [cite: 36]}
 	\end{table}
 	
-	% ==========================================
+	\section{Phân tích các giai đoạn phát triển}
+	
+	\subsection{Giai đoạn 1: Chuyên sâu Backend và Framework (Tháng 1 - 4)}
+	Ở giai đoạn này, tôi tập trung tối ưu hóa kỹ năng PHP đã có để chuyển sang sử dụng Laravel – một framework mạnh mẽ giúp tăng tốc độ phát triển web[cite: 31]. 
+	\begin{itemize}
+		\item \textbf{Nguồn học:} Tài liệu chính thức (Laravel Docs) và các khóa học trên Laracasts[cite: 39].
+		\item \textbf{Thời gian dự kiến:} 10-15 giờ mỗi tuần.
+	\end{itemize}
+	
+	\subsection{Giai đoạn 2: Hoàn thiện năng lực Fullstack (Tháng 5 - 8)}
+	Sau khi vững vàng Backend, tôi sẽ học thêm một thư viện Frontend hiện đại để có thể tự tay xây dựng những giao diện tương tác cao, đồng thời học cách kết nối mượt mà giữa Frontend và API[cite: 33].
+	\begin{itemize}
+		\item \textbf{Dự án trọng tâm:} Hệ thống quản lý kho sẽ là nơi tôi thực hành quản lý cơ sở dữ liệu lớn và xử lý logic phức tạp[cite: 33].
+	\end{itemize}
+	
+	\subsection{Giai đoạn 3: Vận hành và Triển khai (Tháng 9 - 12)}
+	Giai đoạn cuối cùng tập trung vào kỹ năng "đóng gói" sản phẩm. Việc học Docker và Cloud giúp tôi hiểu cách một ứng dụng Web vận hành trong thực tế, không chỉ dừng lại ở máy cá nhân[cite: 32]. Đây là bước đệm quan trọng để sẵn sàng cho kỳ thực tập tại các doanh nghiệp lớn.
+	
+	% ----------------------------------------------------------
 	% CHƯƠNG 4
-	% ==========================================
+	% ----------------------------------------------------------
 	\chapter{Chứng chỉ \& Khóa học trực tuyến}
-	% Trình bày tối thiểu 05 chứng chỉ và 02 khóa học [cite: 41, 46]
 	
-	\section{Các chứng chỉ đã đạt được}
-	% Gợi ý: Google Career, Mendix, Công dân số... [cite: 42, 43, 44, 45]
+	Trong quá trình học tập và định hướng trở thành Web Developer, tôi đã chủ động tìm kiếm và tham gia các khóa học trên các nền tảng giáo dục trực tuyến uy tín để bổ sung kiến thức thực tế.
+	
+	\section{Các chứng chỉ đã đạt được và đang hoàn thiện}
+	Dưới đây là danh sách các chứng chỉ tôi đã hoàn thành và đang trong quá trình tích lũy để phục vụ cho lộ trình phát triển nghề nghiệp:
+	
 	\begin{itemize}
-		\item Chứng chỉ 1: [Tên chứng chỉ] - [Nền tảng]
-		\item Chứng chỉ 2: ...
+		\item \textbf{Chứng chỉ 1:} Sử dụng WordPress để tạo blog cho doanh nghiệp của bạn (Nền tảng: Coursera - Cấp tháng 04/2026).
+		\item \textbf{Chứng chỉ 2:} Build a Full Website using WordPress (Nền tảng: Coursera - Cấp tháng 04/2026).
+		\item \textbf{Chứng chỉ 3:} Mendix Rapid Developer (Nền tảng: Mendix Academy - Cấp tháng 04/2026).
+		\item \textbf{Chứng chỉ 4 (Đang hoàn thiện):} Responsive Web Design (Nền tảng: freeCodeCamp).
+		\item \textbf{Chứng chỉ 5 (Đang hoàn thiện):} NDG Linux Unhatched (Nền tảng: Cisco Networking Academy).
 	\end{itemize}
 	
-	\section{Khóa học trực tuyến (Tối thiểu 2 khóa)}
-	% Tên khóa học, Nền tảng, Nội dung chính, Thời gian [cite: 47, 48, 49, 50]
-	\textbf{Khóa 1: Tên khóa học}
+	\section{Khóa học trực tuyến chuyên sâu}
+	Trong số các chứng chỉ trên, hai khóa học từ Coursera đóng vai trò quan trọng trong việc giúp tôi hiểu rõ về quy trình xây dựng và triển khai một nền tảng Web thực tế.
+	
+	\subsection{Khóa 1: Sử dụng WordPress để tạo blog cho doanh nghiệp của bạn}
 	\begin{itemize}
-		\item Nền tảng: Coursera
-		\item Nội dung học được: ...
-		\item Thời gian hoàn thành: ...
+		\item \textbf{Nền tảng:} Coursera.
+		\item \textbf{Nội dung chính học được:} Khóa học cung cấp kiến thức nền tảng về việc thiết lập và vận hành một trang blog chuyên nghiệp phục vụ cho mục đích doanh nghiệp. Đặc biệt, tôi đã được tiếp cận với các khái niệm về điện toán đám mây khi tích hợp các dịch vụ của Amazon Web Services (AWS) vào việc lưu trữ và tối ưu hóa hệ thống.
+		\item \textbf{Thời gian hoàn thành:} Tháng 04/2026.
+		\item \textit{Minh chứng chứng chỉ được đính kèm tại Phụ lục của báo cáo.}
 	\end{itemize}
 	
-	% ==========================================
+	\subsection{Khóa 2: Build a Full Website using WordPress}
+	\begin{itemize}
+		\item \textbf{Nền tảng:} Coursera.
+		\item \textbf{Nội dung chính học được:} Khóa học đi sâu vào kỹ năng thiết kế web (Web Design) và phát triển web (Web Development). Tôi đã học được cách tùy biến giao diện, quản trị nội dung, cấu hình các plugin hỗ trợ và nắm được luồng hoạt động (workflow) hoàn chỉnh để đưa một trang web từ ý tưởng lên môi trường mạng Internet.
+		\item \textbf{Thời gian hoàn thành:} Tháng 04/2026.
+		\item \textit{Minh chứng chứng chỉ được đính kèm tại Phụ lục của báo cáo.}
+	\end{itemize}
+	
+	% ----------------------------------------------------------
 	% CHƯƠNG 5
-	% ==========================================
+	% ----------------------------------------------------------
 	\chapter{Tìm hiểu chuyên sâu 01 công nghệ}
-	% Chọn 1 công nghệ (Cloud, DevOps, Fullstack, Data, AI...) [cite: 53, 54, 55, 56, 57, 58, 59, 60]
 	
-	\section{Tổng quan công nghệ}
-	[Giới thiệu về công nghệ đã chọn] [cite: 62]
+	Trong bối cảnh chuyển đổi số mạnh mẽ, tôi chọn tìm hiểu chuyên sâu về công nghệ \textbf{Fullstack Web Development}, với trọng tâm là hệ sinh thái PHP và MySQL. Đây là nền tảng cốt lõi giúp tôi hiện thực hóa các ý tưởng thành những sản phẩm ứng dụng thực tiễn.
+	
+	\section{Tổng quan về Fullstack Web Development}
+	Fullstack Web Development là quá trình phát triển cả hai thành phần chính của một ứng dụng web: Front-end (phần giao diện người dùng nhìn thấy và tương tác) và Back-end (phần logic xử lý, cơ sở dữ liệu và vận hành máy chủ). Một lập trình viên Fullstack cần nắm vững luồng dữ liệu từ lúc người dùng thao tác trên trình duyệt cho đến khi dữ liệu được xử lý và lưu trữ an toàn trong hệ thống.
 	
 	\section{Kiến trúc và mô hình hoạt động}
-	[Mô tả kiến trúc] [cite: 63]
+	Mô hình hoạt động phổ biến nhất trong phát triển Web hiện đại, đặc biệt là với ngôn ngữ PHP, là kiến trúc \textbf{MVC (Model-View-Controller)}.
+	\begin{itemize}
+		\item \textbf{Model:} Chịu trách nhiệm quản lý dữ liệu và logic nghiệp vụ. Nó tương tác trực tiếp với cơ sở dữ liệu (MySQL) để truy xuất hoặc cập nhật thông tin.
+		\item \textbf{View:} Là phần giao diện hiển thị cho người dùng, thường được xây dựng bằng HTML, CSS và JavaScript.
+		\item \textbf{Controller:} Đóng vai trò điều phối, nhận yêu cầu từ người dùng thông qua View, xử lý logic thông qua Model và trả về kết quả hiển thị tương ứng cho người dùng.
+	\end{itemize}
+	Sự tách biệt này giúp mã nguồn trở nên rõ ràng, dễ bảo trì và thuận tiện cho việc mở rộng dự án sau này.
 	
-	\section{Ứng dụng thực tế và Demo}
-	[Sử dụng và thực hành làm sản phẩm nhỏ, chèn hình ảnh demo và link Github có Readme] [cite: 64]
+	\section{Ứng dụng thực tế và sản phẩm Demo}
+	Để thực hành kiến thức đã học, tôi đã xây dựng một ứng dụng \textbf{Hệ thống quản lý thông tin cá nhân} sử dụng ngôn ngữ PHP và cơ sở dữ liệu MySQL.
+	\begin{itemize}
+		\item \textbf{Mô tả sản phẩm:} Ứng dụng hỗ trợ người dùng đăng ký tài khoản, đăng nhập và quản lý các ghi chú hoặc dự án cá nhân một cách bảo mật.
+		\item \textbf{Thực hành kỹ thuật:} Tôi đã áp dụng các kỹ thuật ngăn chặn tấn công SQL Injection và thực hiện mã hóa mật khẩu để đảm bảo an toàn cho dữ liệu người dùng.
+		\item \textbf{Quản lý mã nguồn:} Toàn bộ dự án đã được đẩy lên GitHub cá nhân kèm theo tệp README mô tả chi tiết quy trình cài đặt và vận hành hệ thống.
+	\end{itemize}
 	
-	\section{Ưu - Nhược điểm \& Lý do chọn}
-	% Ưu nhược điểm và lý do phù hợp định hướng cá nhân [cite: 65, 66]
+	\section{Ưu điểm và nhược điểm của công nghệ}
+	\begin{itemize}
+		\item \textbf{Ưu điểm:} 
+		\begin{itemize}
+			\item \textit{Tính linh hoạt:} Có khả năng bao quát toàn bộ quy trình phát triển, giúp giải quyết vấn đề nhanh chóng ở mọi tầng của hệ thống.
+			\item \textit{Cơ hội nghề nghiệp:} Nhu cầu tuyển dụng lập trình viên Fullstack luôn ở mức cao trong thị trường Công nghệ thông tin hiện nay.
+		\end{itemize}
+		\item \textbf{Nhược điểm:} 
+		\begin{itemize}
+			\item \textit{Khối lượng kiến thức lớn:} Đòi hỏi phải cập nhật liên tục các công nghệ mới ở cả mảng Frontend lẫn Backend.
+			\item \textit{Dễ bị phân tán:} Nếu không tập trung chuyên sâu, lập trình viên dễ rơi vào tình trạng biết nhiều thứ nhưng không có kỹ năng mũi nhọn.
+		\end{itemize}
+	\end{itemize}
 	
-	% ==========================================
+	\section{Lý do chọn công nghệ này cho định hướng cá nhân}
+	Lý do tôi chọn Fullstack Web không chỉ vì nhu cầu thị trường mà còn vì sự thỏa mãn khi thấy một ý tưởng được thực thi hoàn chỉnh từ những dòng code logic đến giao diện trực quan. Việc hiểu rõ cả hai mặt của một ứng dụng web giúp tôi có tư duy hệ thống tốt hơn, hỗ trợ đắc lực cho mục tiêu trở thành một chuyên gia Backend/Kỹ sư hệ thống, nơi mà sự hiểu biết về cách thức Frontend giao tiếp với Backend là vô cùng quan trọng.
+	
+	% ----------------------------------------------------------
 	% CHƯƠNG 6
-	% ==========================================
+	% ----------------------------------------------------------
 	\chapter{CV học thuật \& Portfolio cá nhân}
 	
-	\section{CV LaTeX}
-	% Đúng chuẩn sinh viên CNTT, kèm link PDF [cite: 70, 71, 72]
-	Link xem CV chi tiết: \url{https://link-toi-cv-cua-ban.com}
+	Trong kỷ nguyên số, việc sở hữu một bộ hồ sơ năng lực trực tuyến và một bản CV chuyên nghiệp là yếu tố then chốt để kết nối với các nhà tuyển dụng và cộng đồng kỹ thuật. Chương này trình bày về việc thiết kế CV bằng LaTeX và triển khai Portfolio cá nhân thông qua GitHub Pages.
+	
+	\section{CV học thuật thiết kế bằng LaTeX}
+	Thay vì sử dụng các công cụ soạn thảo thông thường, tôi chọn LaTeX để xây dựng CV cá nhân nhằm đảm bảo sự chỉn chu, chuyên nghiệp và đồng bộ với phong cách trình bày học thuật của một sinh viên Công nghệ thông tin[cite: 70].
+	
+	\begin{itemize}
+		\item \textbf{Đặc điểm thiết kế:} CV được cấu trúc để làm nổi bật các kỹ năng chuyên môn về Web Development, kinh nghiệm thực hành với mã nguồn và các chứng chỉ chuyên môn đã tích lũy được[cite: 71]. Việc sử dụng mã nguồn để tạo văn bản giúp CV có định dạng ổn định và dễ dàng cập nhật theo thời gian.
+		\item \textbf{Tính chuyên nghiệp:} Một bản CV được viết bằng LaTeX không chỉ thể hiện năng lực trình bày mà còn minh chứng cho khả năng sử dụng thành thạo các công cụ soạn thảo chuyên sâu của ngành IT[cite: 71].
+		\item \textbf{Trình bày trong báo cáo:} Bản CV chi tiết được xuất ra dưới định dạng PDF để nộp kèm cùng báo cáo này nhằm đảm bảo tính thống nhất về mặt học thuật[cite: 72].
+	\end{itemize}
 	
 	\section{Portfolio GitHub Pages}
-	% Link web, quá trình thực hiện, có README [cite: 74, 75, 76]
-	Link trang Portfolio cá nhân: \url{https://username.github.io} \\
-	Nội dung portfolio bao gồm: Giới thiệu, Dự án, Chứng chỉ, Liên hệ [cite: 77, 78, 79, 80, 81]
+	Portfolio cá nhân là minh chứng thực tế nhất cho khả năng triển khai ứng dụng của một lập trình viên. Tôi đã xây dựng và vận hành trang web này trực tiếp trên môi trường Internet[cite: 73].
 	
-	% ==========================================
-	% CHƯƠNG 7
-	% ==========================================
-	\chapter{Hồ sơ LinkedIn cá nhân}
-	% Link LinkedIn và các mục đã hoàn thiện [cite: 85, 86, 87, 88, 89, 90]
-	Link hồ sơ LinkedIn: \url{https://linkedin.com/in/username} \\
-	Tôi đã hoàn thiện các mục: About, Skills, Certifications, Projects. (Hình ảnh minh chứng xem tại Phụ lục) [cite: 91].
-	
-	% ==========================================
-	% CHƯƠNG 8
-	% ==========================================
-	\chapter{Tự đánh giá \& Định hướng tiếp theo}
-	% Mạnh/yếu, Kỹ năng cần cải thiện, Định hướng đề tài cuối kỳ [cite: 95, 96, 97]
-	\section{Tự đánh giá năng lực}
-	Điểm mạnh: ... \\
-	Điểm yếu/Kỹ năng cần cải thiện: ... 
-	
-	\section{Định hướng đề tài cuối kỳ}
-	...
-	
-	% ==========================================
-	% PHỤ LỤC
-	% ==========================================
-	\appendix
-	\chapter{Minh chứng chứng chỉ và Tài khoản}
-	
-	% Chèn ảnh chứng chỉ, Screenshot Github, LinkedIn [cite: 99, 100, 101, 102]
-	\section{Hình ảnh Chứng chỉ}
-	%\begin{figure}[h]
-	%    \centering
-	%    \includegraphics[width=0.8\textwidth]{images/chung-chi-1.png}
-	%    \caption{Chứng chỉ khóa học ABC}
-	%\end{figure}
-	
-	\section{Screenshot GitHub và LinkedIn}
-	% Tương tự, dùng lệnh \includegraphics để chèn ảnh minh chứng
+	\begin{itemize}
+		\item \textbf{Link website cá nhân:} \url{https://waitforngnl.github.io}[cite: 74].
+		\item \textbf{Quá trình thực hiện:}
+		\begin{itemize}
+			\item \textbf{Phát triển mã nguồn:} Trang web được xây dựng thủ công bằng HTML5 và CSS3 với giao diện Dark Mode tối giản, hiện đại và hỗ trợ hiển thị tốt trên nhiều thiết bị (Responsive Design).
+			\item \textbf{Quản lý dự án:} Tôi đã sử dụng tệp \texttt{README.md} để viết mô tả chi tiết về cấu trúc trang web và hướng dẫn quy trình triển khai bằng GitHub Pages để người khác có thể tham khảo[cite: 76].
+			\item \textbf{Nội dung Portfolio:} Trang web bao gồm đầy đủ các mục bắt buộc: Giới thiệu cá nhân, Các dự án tiêu biểu (PHP, MySQL, LaTeX), Danh sách chứng chỉ và Thông tin liên hệ chuyên nghiệp[cite: 77, 78, 79, 80, 81].
+		\end{itemize}
+		\item \textbf{Hình ảnh minh chứng:} (Sinh viên thực hiện chụp ảnh màn hình giao diện Portfolio và đính kèm vào phần Phụ lục của báo cáo)[cite: 75, 91].
+	\end{itemize}
 	
 \end{document}

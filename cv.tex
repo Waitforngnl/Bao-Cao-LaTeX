@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- 1. CẤU HÌNH HỆ THỐNG & TIẾNG VIỆT ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=1.2cm]{geometry} % Nới lề ra một chút cho thoáng
+\usepackage{xcolor}
+\usepackage{fontawesome} 
+\usepackage{hyperref}
+\usepackage{paracol} 
+\usepackage{graphicx}
+\usepackage{tikz} 
+\usepackage{enumitem}
+
+% --- 2. ĐỊNH NGHĨA MÀU SẮC ---
+\definecolor{cvgreen}{HTML}{2dba4e}
+\definecolor{headerblue}{HTML}{0056b3}
+\definecolor{textgrey}{HTML}{4f4f4f}
+\definecolor{linegray}{HTML}{d3d3d3} % Màu xám nhạt cho đường kẻ dọc
+
+\hypersetup{colorlinks=true, urlcolor=headerblue}
+\pagestyle{empty} 
+
+% --- 3. CÁC LỆNH TỰ ĐỊNH NGHĨA ---
+\newcommand{\sectiontitle}[1]{
+	\vspace{12pt}
+	\noindent\textbf{\large \color{cvgreen} #1}
+	\vspace{3pt}
+	\hrule
+	\vspace{10pt}
+}
+
+\newcommand{\cvitem}[4]{
+	\noindent \textbf{#1} \hfill \textit{#2} \\
+	\noindent \textbf{#3} \hfill \textit{\small #4} \vspace{4pt}
+}
+
+% --- 4. CẤU HÌNH CỘT VÀ ĐƯỜNG KẺ DỌC ---
+\setlength{\columnsep}{2.5em} % Tăng khoảng cách giữa 2 cột để chữ không bị dính
+\setlength{\columnseprule}{0.5pt} % Độ dày của đường thẳng đứng
+\def\columnseprulecolor{\color{linegray}} % Chỉnh màu cho đường thẳng đứng
+
+% ==========================================================
+\begin{document}
+	
+	% --- HEADER ---
+	\begin{center}
+		{\huge \textbf{NGUYỄN TUẤN ANH}} \\
+		\vspace{8pt}
+		{\large \color{textgrey} Fullstack Web Developer / Sinh viên Công nghệ Thông tin} \\
+		\vspace{12pt}
+		\small
+		\faPhone \ +84 0932738717 \ \textbar \ 
+		\faEnvelope \ \href{mailto:email@gmail.com}{nt998745@gmail.com} \ \textbar \ 
+		\faGithub \ \href{https://github.com/Waitforngnl}{Waitforngnl} \ \textbar \ 
+		\faLinkedin \ \href{https://linkedin.com/in/tuananh}{in/tuananh}
+	\end{center}
+	
+	\vspace{15pt}
+	
+	% --- CHIA CỘT (Tỷ lệ 32:68) ---
+	\columnratio{0.32} % Cột trái nới rộng ra một chút
+	\begin{paracol}{2}
+		
+		% ==========================================
+		% CỘT TRÁI (Sidebar)
+		% ==========================================
+		\begin{center}
+			% KHI NÀO CÓ ẢNH THẬT, HÃY BỎ DẤU % Ở DÒNG DƯỚI VÀ XÓA ĐOẠN KHUNG TRỐNG ĐI:
+			\includegraphics[width=0.8\linewidth]{ava.jpg}
+			
+			% ĐOẠN NÀY VẼ KHUNG TRỐNG TẠM THỜI GIỮ CHỖ CHO ẢNH
+			%\tikz \draw[dashed, thick, textgrey] (0,0) rectangle (3.5cm, 4.5cm) node[pos=0.5, align=center];
+		\end{center}
+		\vspace{10pt}
+		
+		\sectiontitle{Giới thiệu}
+		Sinh viên CNTT tại HCMUE. Đam mê xây dựng Backend và tối ưu hóa cơ sở dữ liệu. Định hướng trở thành lập trình viên Fullstack chuyên nghiệp.
+		
+		\sectiontitle{Kỹ năng}
+		\begin{itemize}[leftmargin=1.2em, label=\tiny$\bullet$, itemsep=2pt]
+			\item {Ngôn ngữ:} PHP, C++, JavaScript (React Native).
+			\item {Database:} MySQL.
+			\item {Tools:} Git, Linux CLI, LaTeX, Docker (Cơ bản).
+			\item {Khác:} WordPress, Mendix.
+		\end{itemize}
+		
+		\sectiontitle{Ngoại ngữ}
+		\textbf{Tiếng Việt:} Bản ngữ \\[3pt]
+		\textbf{Tiếng Anh:} Đọc hiểu tài liệu chuyên ngành.
+		
+		\sectiontitle{Sở thích}
+		Lập trình hệ thống, tìm hiểu công nghệ Cloud, tham gia các cộng đồng mã nguồn mở.
+		
+		% ==========================================
+		\switchcolumn
+		% ==========================================
+		
+		% ==========================================
+		% CỘT PHẢI (Nội dung chính)
+		% ==========================================
+		
+		\sectiontitle{Dự án tiêu biểu}
+		
+		\cvitem{Hệ thống quản lý thông tin cá nhân}{2026}{Backend Developer}{PHP, MySQL, MVC}
+		\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+			\item Xây dựng ứng dụng web quản lý dự án cá nhân áp dụng kiến trúc MVC.
+			\item Triển khai tính năng bảo mật: chống SQL Injection và mã hóa mật khẩu.
+		\end{itemize}
+		\vspace{10pt}
+		
+		\cvitem{Portfolio cá nhân \& GitHub Pages}{2026}{Frontend \& Deployment}{HTML, CSS, Git}
+		\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+			\item Thiết kế giao diện Responsive phong cách Dark Mode.
+			\item Tự động hóa quy trình triển khai ứng dụng thông qua GitHub Pages.
+		\end{itemize}
+		\vspace{10pt}
+		
+		\cvitem{Báo cáo chuyên sâu bằng LaTeX}{2026}{Kỹ thuật soạn thảo}{LaTeX, Git}
+		\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+			\item Quản lý cấu trúc tài liệu phức tạp bằng cách chia nhỏ các module \texttt{.tex}.
+			\item Tích hợp Git để quản lý các phiên bản chỉnh sửa của báo cáo.
+		\end{itemize}
+		
+		\sectiontitle{Học vấn}
+		\cvitem{Đại học Sư phạm TP. Hồ Chí Minh (HCMUE)}{2023 -- 2027}{Cử nhân Công nghệ Thông tin}{Sinh viên năm 3}
+		
+		\sectiontitle{Chứng chỉ \& Khóa học}
+		\begin{itemize}[leftmargin=1.2em, itemsep=4pt]
+			\item \textbf{Mendix Rapid Developer} - Mendix Academy (04/2026).
+			\item \textbf{Build a Full Website using WordPress} - Coursera (04/2026).
+			\item \textbf{Sử dụng WordPress tạo blog doanh nghiệp} - Coursera (04/2026).
+		\end{itemize}
+		
+		\sectiontitle{Thành tựu \& Hoạt động}
+		\begin{itemize}[leftmargin=1.2em, itemsep=4pt]
+			\item Tham gia các buổi thực hành Quản trị mạng Linux và Lập trình Web tại trường.
+			\item Xây dựng và duy trì Repository cá nhân trên GitHub với các dự án học thuật thường xuyên.
+		\end{itemize}
+		
+	\end{paracol}
+\end{document}
