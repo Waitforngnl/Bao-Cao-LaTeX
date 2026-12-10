@@ -1,143 +1,316 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
-% --- 1. CẤU HÌNH HỆ THỐNG & TIẾNG VIỆT ---
+% --- 1. PACKAGES & ENCODING ---
 \usepackage[utf8]{inputenc}
-\usepackage[T5]{fontenc}
-\usepackage[vietnamese]{babel}
-\usepackage[margin=1.2cm]{geometry} % Nới lề ra một chút cho thoáng
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\usepackage{courier}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[top=4.15cm, bottom=1.0cm, left=1.0cm, right=1.1cm]{geometry}
 \usepackage{xcolor}
-\usepackage{fontawesome} 
+\usepackage{fontawesome}
 \usepackage{hyperref}
-\usepackage{paracol} 
+\usepackage{paracol}
 \usepackage{graphicx}
-\usepackage{tikz} 
+\usepackage{tikz}
+\usetikzlibrary{shadows}
 \usepackage{enumitem}
+\usepackage{setspace}
 
-% --- 2. ĐỊNH NGHĨA MÀU SẮC ---
-\definecolor{cvgreen}{HTML}{2dba4e}
-\definecolor{headerblue}{HTML}{0056b3}
-\definecolor{textgrey}{HTML}{4f4f4f}
-\definecolor{linegray}{HTML}{d3d3d3} % Màu xám nhạt cho đường kẻ dọc
+% --- 2. MODERN COLOR PALETTE ---
+\definecolor{navybg}{HTML}{0F172A}       % Deep slate navy header
+\definecolor{navyaccent}{HTML}{1E293B}   % Secondary dark slate
+\definecolor{primary}{HTML}{0D9488}      % Modern teal-emerald accent
+\definecolor{primarylight}{HTML}{CCFBF1} % Soft teal tint
+\definecolor{primarybg}{HTML}{F0FDFA}    % Ultra-light teal badge fill
+\definecolor{sidebarbg}{HTML}{F1F5F9}    % Soft cool slate sidebar
+\definecolor{textdark}{HTML}{1E293B}     % Crisp dark charcoal body text
+\definecolor{textmuted}{HTML}{475569}    % Muted slate secondary text
+\definecolor{bordergray}{HTML}{CBD5E1}   % Subtle divider line
 
-\hypersetup{colorlinks=true, urlcolor=headerblue}
-\pagestyle{empty} 
-
-% --- 3. CÁC LỆNH TỰ ĐỊNH NGHĨA ---
-\newcommand{\sectiontitle}[1]{
-	\vspace{12pt}
-	\noindent\textbf{\large \color{cvgreen} #1}
-	\vspace{3pt}
-	\hrule
-	\vspace{10pt}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=primary,
+    linkcolor=primary,
+    pdfauthor={Nguyen Tuan Anh},
+    pdftitle={Nguyen Tuan Anh - Full-Stack Web Developer CV}
 }
 
-\newcommand{\cvitem}[4]{
-	\noindent \textbf{#1} \hfill \textit{#2} \\
-	\noindent \textbf{#3} \hfill \textit{\small #4} \vspace{4pt}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\color{textdark}
+
+% --- 3. CUSTOM UI MACROS ---
+
+% Header Contact Chip (white text on dark header)
+\newcommand{\headerchip}[2]{%
+    \tikz[baseline=(chip.base)]{
+        \node[
+            fill=navyaccent,
+            draw=primary!65!navyaccent,
+            line width=0.5pt,
+            rounded corners=3.5pt,
+            inner xsep=6.5pt,
+            inner ysep=3.2pt,
+            text=white,
+            font=\footnotesize
+        ] (chip) {{\color{primary!70!white}#1}\hspace{4pt}#2};
+    }%
 }
 
-% --- 4. CẤU HÌNH CỘT VÀ ĐƯỜNG KẺ DỌC ---
-\setlength{\columnsep}{2.5em} % Tăng khoảng cách giữa 2 cột để chữ không bị dính
-\setlength{\columnseprule}{0.5pt} % Độ dày của đường thẳng đứng
-\def\columnseprulecolor{\color{linegray}} % Chỉnh màu cho đường thẳng đứng
+% Section Title with Icon Badge & Two-Tone Underline
+\newcommand{\sectiontitle}[2]{%
+    \vspace{10pt}%
+    \noindent
+    \begin{tikzpicture}[baseline=(icon.base)]
+        \node[
+            fill=primary,
+            text=white,
+            rounded corners=3pt,
+            minimum width=17pt,
+            minimum height=17pt,
+            inner sep=2pt,
+            font=\footnotesize
+        ] (icon) {#1};
+    \end{tikzpicture}%
+    \hspace{6pt}{\bfseries\large\color{navybg}\MakeUppercase{#2}}\par
+    \vspace{3.5pt}%
+    \noindent\begin{tikzpicture}
+        \fill[primary] (0,0) rectangle (1.35cm, 1.8pt);
+        \fill[bordergray] (1.35cm,0) rectangle (\linewidth, 0.7pt);
+    \end{tikzpicture}\par
+    \vspace{6.5pt}%
+}
+
+% Sidebar Skill Pill Tag
+\newcommand{\skilltag}[1]{%
+    \tikz[baseline=(tag.base)]{
+        \node[
+            fill=white,
+            draw=bordergray,
+            line width=0.5pt,
+            rounded corners=3pt,
+            inner xsep=4.8pt,
+            inner ysep=2.4pt,
+            text=navybg,
+            font=\scriptsize\bfseries
+        ] (tag) {#1};
+    }\hspace{1.5pt}%
+}
+
+% Inline Tech Badge for Projects
+\newcommand{\techpill}[1]{%
+    \tikz[baseline=(tp.base)]{
+        \node[
+            fill=primarybg,
+            draw=primary!45,
+            line width=0.4pt,
+            rounded corners=2.5pt,
+            inner xsep=4.8pt,
+            inner ysep=1.7pt,
+            text=primary!85!black,
+            font=\scriptsize\bfseries
+        ] (tp) {#1};
+    }\hspace{1.5pt}%
+}
+
+% Date Pill
+\newcommand{\datepill}[1]{%
+    \tikz[baseline=(dp.base)]{
+        \node[
+            fill=sidebarbg,
+            draw=bordergray,
+            line width=0.4pt,
+            rounded corners=3pt,
+            inner xsep=5.5pt,
+            inner ysep=2pt,
+            text=textmuted,
+            font=\scriptsize\bfseries
+        ] (dp) {\faCalendar\hspace{3.5pt}#1};
+    }%
+}
+
+% Language Proficiency Bar (5 segments auto-fitted to exact column width)
+\newcommand{\langbar}[3]{%
+    \noindent{\bfseries\small\color{navybg}#1} \hfill {\scriptsize\bfseries\color{primary}#2}\par
+    \vspace{3pt}
+    \noindent\begin{tikzpicture}
+        \pgfmathsetmacro{\segw}{0.184*\linewidth}
+        \pgfmathsetmacro{\stepw}{0.204*\linewidth}
+        \foreach \i in {1,...,5} {
+            \ifnum\i>#3
+                \fill[bordergray!85, rounded corners=1.2pt] ({(\i-1)*\stepw pt}, 0) rectangle ++({\segw pt}, 4pt);
+            \else
+                \fill[primary, rounded corners=1.2pt] ({(\i-1)*\stepw pt}, 0) rectangle ++({\segw pt}, 4pt);
+            \fi
+        }
+    \end{tikzpicture}\par
+    \vspace{6.5pt}
+}
+
+% Project Entry Header
+\newcommand{\projectitem}[4]{%
+    \noindent{\bfseries\normalsize\color{navybg}#1} \hfill \datepill{#2}\par
+    \vspace{2.5pt}
+    \noindent{\small\bfseries\color{primary}#3} \hfill #4\par
+    \vspace{3.5pt}
+}
+
+% --- 4. COLUMN CONFIGURATION ---
+\setlength{\columnsep}{1.2cm}
+\setlength{\columnseprule}{0pt}
 
 % ==========================================================
 \begin{document}
-	
-	% --- HEADER ---
-	\begin{center}
-		{\huge \textbf{NGUYỄN TUẤN ANH}} \\
-		\vspace{8pt}
-		{\large \color{textgrey} Fullstack Web Developer / Sinh viên Công nghệ Thông tin} \\
-		\vspace{12pt}
-		\small
-		\faPhone \ +84 0932738717 \ \textbar \ 
-		\faEnvelope \ \href{mailto:email@gmail.com}{nt998745@gmail.com} \ \textbar \ 
-		\faGithub \ \href{https://github.com/Waitforngnl}{Waitforngnl} \ \textbar \ 
-		\faLinkedin \ \href{https://www.linkedin.com/in/nguyễn-tuấn-anh-768525404?utm_source=share_via&utm_content=profile&utm_medium=member_android}{in/tuananh}
-	\end{center}
-	
-	\vspace{15pt}
-	
-	% --- CHIA CỘT (Tỷ lệ 32:68) ---
-	\columnratio{0.32} % Cột trái nới rộng ra một chút
-	\begin{paracol}{2}
-		
-		% ==========================================
-		% CỘT TRÁI (Sidebar)
-		% ==========================================
-		\begin{center}
-			% KHI NÀO CÓ ẢNH THẬT, HÃY BỎ DẤU % Ở DÒNG DƯỚI VÀ XÓA ĐOẠN KHUNG TRỐNG ĐI:
-			\includegraphics[width=0.8\linewidth]{ava.jpg}
-			
-			% ĐOẠN NÀY VẼ KHUNG TRỐNG TẠM THỜI GIỮ CHỖ CHO ẢNH
-			%\tikz \draw[dashed, thick, textgrey] (0,0) rectangle (3.5cm, 4.5cm) node[pos=0.5, align=center];
-		\end{center}
-		\vspace{10pt}
-		
-		\sectiontitle{Giới thiệu}
-		Sinh viên CNTT tại HCMUE. Đam mê xây dựng Backend và tối ưu hóa cơ sở dữ liệu. Định hướng trở thành lập trình viên Fullstack chuyên nghiệp.
-		
-		\sectiontitle{Kỹ năng}
-		\begin{itemize}[leftmargin=1.2em, label=\tiny$\bullet$, itemsep=2pt]
-			\item {Ngôn ngữ:} PHP, C++, JavaScript (React Native).
-			\item {Database:} MySQL.
-			\item {Tools:} Git, Linux CLI, LaTeX, Docker (Cơ bản).
-			\item {Khác:} WordPress, Mendix.
-		\end{itemize}
-		
-		\sectiontitle{Ngoại ngữ}
-		\textbf{Tiếng Việt:} Bản ngữ \\[3pt]
-		\textbf{Tiếng Anh:} Đọc hiểu tài liệu chuyên ngành.
-		
-		\sectiontitle{Sở thích}
-		Lập trình hệ thống, tìm hiểu công nghệ Cloud, tham gia các cộng đồng mã nguồn mở.
-		
-		% ==========================================
-		\switchcolumn
-		% ==========================================
-		
-		% ==========================================
-		% CỘT PHẢI (Nội dung chính)
-		% ==========================================
-		
-		\sectiontitle{Dự án tiêu biểu}
-		
-		\cvitem{Hệ thống quản lý thông tin cá nhân}{2026}{Backend Developer}{PHP, MySQL, MVC}
-		\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
-			\item Xây dựng ứng dụng web quản lý dự án cá nhân áp dụng kiến trúc MVC.
-			\item Triển khai tính năng bảo mật: chống SQL Injection và mã hóa mật khẩu.
-		\end{itemize}
-		\vspace{10pt}
-		
-		\cvitem{Portfolio cá nhân \& GitHub Pages}{2026}{Frontend \& Deployment}{HTML, CSS, Git}
-		\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
-			\item Thiết kế giao diện Responsive phong cách Dark Mode.
-			\item Tự động hóa quy trình triển khai ứng dụng thông qua GitHub Pages.
-		\end{itemize}
-		\vspace{10pt}
-		
-		\cvitem{Báo cáo chuyên sâu bằng LaTeX}{2026}{Kỹ thuật soạn thảo}{LaTeX, Git}
-		\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
-			\item Quản lý cấu trúc tài liệu phức tạp bằng cách chia nhỏ các module \texttt{.tex}.
-			\item Tích hợp Git để quản lý các phiên bản chỉnh sửa của báo cáo.
-		\end{itemize}
-		
-		\sectiontitle{Học vấn}
-		\cvitem{Đại học Sư phạm TP. Hồ Chí Minh (HCMUE)}{2023 -- 2027}{Cử nhân Công nghệ Thông tin}{Sinh viên năm 3}
-		
-		\sectiontitle{Chứng chỉ \& Khóa học}
-		\begin{itemize}[leftmargin=1.2em, itemsep=4pt]
-			\item \textbf{Mendix Rapid Developer} - Mendix Academy (04/2026).
-			\item \textbf{Build a Full Website using WordPress} - Coursera (04/2026).
-			\item \textbf{Sử dụng WordPress tạo blog doanh nghiệp} - Coursera (04/2026).
-		\end{itemize}
-		
-		\sectiontitle{Thành tựu \& Hoạt động}
-		\begin{itemize}[leftmargin=1.2em, itemsep=4pt]
-			\item Tham gia các buổi thực hành Quản trị mạng Linux và Lập trình Web tại trường.
-			\item Xây dựng và duy trì Repository cá nhân trên GitHub với các dự án học thuật thường xuyên.
-		\end{itemize}
-		
-	\end{paracol}
+
+% --- PAGE BACKGROUNDS & TOP BANNER (TikZ Overlay) ---
+\begin{tikzpicture}[remember picture, overlay]
+    % Left Sidebar Soft Background (1.0cm left margin + 5.37cm col + 0.58cm half-gap = 6.95cm)
+    \fill[sidebarbg]
+        (current page.north west) rectangle ([xshift=6.95cm]current page.south west);
+    % Subtle Sidebar Right Border
+    \draw[bordergray, line width=0.6pt]
+        ([xshift=6.95cm, yshift=-3.65cm]current page.north west) -- ([xshift=6.95cm]current page.south west);
+
+    % Top Full-Width Navy Header Banner (clipped cleanly)
+    \begin{scope}
+        \clip (current page.north west) rectangle ([yshift=-3.65cm]current page.north east);
+        \fill[navybg]
+            (current page.north west) rectangle ([yshift=-3.65cm]current page.north east);
+        % Subtle Decorative Geometric Circles Inside Header
+        \fill[white, opacity=0.035] ([xshift=-0.7cm, yshift=-0.4cm]current page.north east) circle (2.5cm);
+        \fill[primary, opacity=0.09] ([xshift=-2.3cm, yshift=-3.1cm]current page.north east) circle (1.5cm);
+        \fill[primary, opacity=0.06] ([xshift=1.4cm, yshift=-0.3cm]current page.north west) circle (2.1cm);
+    \end{scope}
+
+    % Decorative Two-Tone Accent Strips at Bottom of Header
+    \fill[primary]
+        ([yshift=-3.65cm]current page.north west) rectangle ([xshift=6.95cm, yshift=-3.53cm]current page.north west);
+    \fill[primary!55!navybg]
+        ([xshift=6.95cm, yshift=-3.65cm]current page.north west) rectangle ([yshift=-3.57cm]current page.north east);
+
+    % Header Text & Interactive Contact Chips
+    \node[anchor=north, align=center] at ([yshift=-0.52cm]current page.north) {
+        {\fontsize{23}{27}\selectfont\bfseries\color{white} NGUYEN TUAN ANH}\\[5pt]
+        {\normalsize\color{primarylight}\textbf{Full-Stack Web Developer} \hspace{5pt}{\color{primary}$\bullet$}\hspace{5pt} Information Technology Undergraduate}\\[10pt]
+        \headerchip{\faPhone}{+84 932 738 717}\hspace{5pt}%
+        \headerchip{\faEnvelope}{\href{mailto:nt998745@gmail.com}{\color{white}nt998745@gmail.com}}\hspace{5pt}%
+        \headerchip{\faGithub}{\href{https://github.com/Waitforngnl}{\color{white}github.com/Waitforngnl}}\hspace{5pt}%
+        \headerchip{\faLinkedin}{\href{https://www.linkedin.com/in/nguy\%E1\%BB\%85n-tu\%E1\%BA\%A5n-anh-768525404}{\color{white}in/tuananh}}
+    };
+\end{tikzpicture}
+
+% --- TWO-COLUMN BODY (30.5% Left Sidebar | 69.5% Main Content) ---
+\columnratio{0.305}
+\begin{paracol}{2}
+
+    % ==========================================
+    % LEFT COLUMN (Sidebar)
+    % ==========================================
+
+    % Framed Avatar Portrait
+    \begin{center}
+        \begin{tikzpicture}
+            \node[
+                fill=white,
+                draw=primary,
+                line width=1.6pt,
+                rounded corners=7pt,
+                inner sep=3.5pt,
+                drop shadow={shadow xshift=1.5pt, shadow yshift=-1.5pt, opacity=0.18, fill=navybg}
+            ] {
+                \includegraphics[width=3.25cm]{ava.jpg}
+            };
+        \end{tikzpicture}
+    \end{center}
+    \vspace{-5pt}
+
+    \sectiontitle{\faUser}{About Me}
+    {\small\raggedright\setstretch{1.16}\color{textmuted}
+    Third-year Information Technology student at HCMUE with a strong passion for \textbf{\color{navybg}backend architecture} and \textbf{\color{navybg}database optimization}. Dedicated to growing into a professional Full-Stack Web Developer building secure, scalable applications.\par}
+
+    \sectiontitle{\faCode}{Technical Skills}
+    {\raggedright
+    {\scriptsize\bfseries\color{textmuted}\MakeUppercase{Languages \& Frameworks}}\\[3pt]
+    \skilltag{PHP}\skilltag{C++}\skilltag{JavaScript}\\[3pt]
+    \skilltag{React Native}\\[5pt]
+    {\scriptsize\bfseries\color{textmuted}\MakeUppercase{Database}}\\[3pt]
+    \skilltag{MySQL}\skilltag{Database Optimization}\\[5pt]
+    {\scriptsize\bfseries\color{textmuted}\MakeUppercase{DevOps \& Tools}}\\[3pt]
+    \skilltag{Git}\skilltag{Linux CLI}\skilltag{LaTeX}\\[3pt]
+    \skilltag{Docker (Basic)}\\[5pt]
+    {\scriptsize\bfseries\color{textmuted}\MakeUppercase{CMS \& Low-Code}}\\[3pt]
+    \skilltag{WordPress}\skilltag{Mendix}\par}
+
+    \sectiontitle{\faGlobe}{Languages}
+    \langbar{Vietnamese}{Native}{5}
+    \langbar{English}{Technical Reading}{3}
+
+    \sectiontitle{\faHeart}{Interests}
+    \begin{itemize}[leftmargin=1.2em, label={\color{primary}\scriptsize\faCaretRight}, itemsep=3pt, topsep=1pt]
+        \small\color{textmuted}\raggedright
+        \item System Programming
+        \item Cloud Computing Technologies
+        \item Open-Source Communities
+    \end{itemize}
+
+    % ==========================================
+    \switchcolumn
+    % ==========================================
+
+    % ==========================================
+    % RIGHT COLUMN (Main Content)
+    % ==========================================
+    \vspace{-6pt}
+
+    \sectiontitle{\faFolderOpen}{Featured Projects}
+
+    \projectitem{Personal Information Management System}{2026}{Backend Developer}{\techpill{PHP}\techpill{MySQL}\techpill{MVC}}
+    \begin{itemize}[leftmargin=1.3em, label={\color{primary}\scriptsize\faAngleRight}, itemsep=2.5pt, topsep=1pt]
+        \small\setstretch{1.12}
+        \item Architected and developed a web-based personal project management platform applying the \textbf{MVC design pattern} for clean separation of concerns.
+        \item Strengthened application security by implementing \textbf{SQL Injection} protection and secure cryptographic \textbf{password hashing}.
+    \end{itemize}
+    \vspace{8pt}
+
+    \projectitem{Personal Portfolio \& GitHub Pages}{2026}{Frontend \& Deployment}{\techpill{HTML5}\techpill{CSS3}\techpill{Git}}
+    \begin{itemize}[leftmargin=1.3em, label={\color{primary}\scriptsize\faAngleRight}, itemsep=2.5pt, topsep=1pt]
+        \small\setstretch{1.12}
+        \item Designed and built a modern, mobile-first \textbf{responsive user interface} styled with a clean Dark Mode aesthetic.
+        \item Configured automated static deployment and version-controlled publishing workflows via \textbf{GitHub Pages}.
+    \end{itemize}
+    \vspace{8pt}
+
+    \projectitem{In-Depth Technical Report in LaTeX}{2026}{Technical Typesetting}{\techpill{LaTeX}\techpill{Git}}
+    \begin{itemize}[leftmargin=1.3em, label={\color{primary}\scriptsize\faAngleRight}, itemsep=2.5pt, topsep=1pt]
+        \small\setstretch{1.12}
+        \item Engineered a scalable document structure by decomposing complex chapters and layouts into reusable \texttt{.tex} modules.
+        \item Integrated \textbf{Git version control} to systematically track revisions, branches, and editorial milestones.
+    \end{itemize}
+    \vspace{2pt}
+
+    \sectiontitle{\faGraduationCap}{Education}
+    \noindent{\bfseries\normalsize\color{navybg}Ho Chi Minh City University of Education (HCMUE)} \hfill \datepill{2023 -- 2027}\par
+    \vspace{3pt}
+    \noindent{\small\bfseries\color{primary}Bachelor of Information Technology} \hfill {\footnotesize\itshape\color{textmuted}Junior (3rd-Year Undergraduate)}\par
+    \vspace{3pt}
+
+    \sectiontitle{\faCertificate}{Certifications \& Courses}
+    \begin{itemize}[leftmargin=1.4em, label={\color{primary}\footnotesize\faCheckCircle}, itemsep=4.5pt, topsep=2pt]
+        \small
+        \item \textbf{Mendix Rapid Developer} --- {\color{textmuted}Mendix Academy} \hfill {\scriptsize\bfseries\color{primary!85!black}Apr 2026}
+        \item \textbf{Build a Full Website using WordPress} --- {\color{textmuted}Coursera} \hfill {\scriptsize\bfseries\color{primary!85!black}Apr 2026}
+        \item \textbf{Use WordPress to Create a Blog for your Business} --- {\color{textmuted}Coursera} \hfill {\scriptsize\bfseries\color{primary!85!black}Apr 2026}
+    \end{itemize}
+    \vspace{2pt}
+
+    \sectiontitle{\faTrophy}{Activities \& Achievements}
+    \begin{itemize}[leftmargin=1.4em, label={\color{primary}\scriptsize\faStar}, itemsep=4.5pt, topsep=2pt]
+        \small\setstretch{1.12}
+        \item Actively participated in hands-on university workshops and practical labs in \textbf{Linux Network Administration} and \textbf{Web Programming}.
+        \item Built and consistently maintain personal \textbf{GitHub repositories} featuring academic software projects and regular code contributions.
+    \end{itemize}
+
+\end{paracol}
 \end{document}
